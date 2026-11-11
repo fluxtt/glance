@@ -173,3 +173,7 @@ pages:
                   - title: UniFi Network
                     url: https://unifi.ui.com/consoles/2526a384-d949-4952-94c6-8d14c4fc41fd/network/default/dashboard
                     icon: si:ubiquiti
+
+                  - title: Homelable
+                    url: http://192.168.1.100:3010/
+                    icon: si:googlehome
