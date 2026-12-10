@@ -38,6 +38,10 @@ pages:
               - title: Productivity
                 color: 40 70 55
                 links:
+                  - title: Navidrome
+                    url: http://192.168.1.100:4533
+                    icon: si:navidrome
+
                   - title: Todoist
                     url: https://todoist.com
                     icon: si:todoist
@@ -51,6 +55,7 @@ pages:
                 links:
                   - title: Router Admin
                     url: http://192.168.1.1/login
+                    icon: di:zyxel-networks
 
                   - title: UniFi Network
                     url: https://unifi.ui.com/consoles/2526a384-d949-4952-94c6-8d14c4fc41fd/network/default/dashboard
