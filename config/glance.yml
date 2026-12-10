@@ -57,6 +57,10 @@ pages:
                     url: http://192.168.1.100:3010/
                     icon: si:googlehome
 
+                  - title: n8n
+                    url: http://192.168.1.100:5678/
+                    icon: si:n8n
+
           # Status row: 3 widgets side by side on wide screens.
           # On a narrow screen they stack in this order.
           - type: split-column
