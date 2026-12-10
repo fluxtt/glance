@@ -49,6 +49,10 @@ pages:
               - title: Homelab
                 color: 150 40 55
                 links:
+                  - title: Router Admin
+                    url: http://192.168.1.1/login
+                    icon: si:ESRI
+
                   - title: UniFi Network
                     url: https://unifi.ui.com/consoles/2526a384-d949-4952-94c6-8d14c4fc41fd/network/default/dashboard
                     icon: si:ubiquiti
