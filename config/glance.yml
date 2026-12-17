@@ -8,6 +8,23 @@ theme:
 branding:
   app-name: fluxt // control
 
+# Small style rules for the status row and the Todoist list.
+document:
+  head: |
+    <style>
+      /* Wide screens: the left stack gets 1/3 and Todoist gets 2/3. Narrower: equal columns. */
+      @media (min-width: 1100px) {
+        .masonry-column:has(> .todoist):not(:only-child) { flex: 2; }
+      }
+      .masonry-column { min-width: 0; }
+      .todoist-sections { display: flex; flex-direction: column; gap: 2rem; }
+      /* Priority rings. The API uses 4 for p1 and 1 for p4. */
+      .todoist-priority { flex-shrink: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--color-text-subdue); }
+      .todoist-p4 { border-color: hsl(0, 70%, 60%); }
+      .todoist-p3 { border-color: hsl(35, 85%, 55%); }
+      .todoist-p2 { border-color: hsl(215, 75%, 62%); }
+    </style>
+
 pages:
   - name: Home
     hide-desktop-navigation: true # one page only, so the top nav is not needed
@@ -69,100 +86,115 @@ pages:
                     url: http://192.168.1.100:5678/
                     icon: si:n8n
 
-          # Status row: 3 widgets side by side on wide screens.
-          # On a narrow screen they stack in this order.
+          # Status row: left stack + Todoist.
+          # On a narrow screen they go into one column in this order.
           - type: split-column
-            max-columns: 3
+            max-columns: 2
             widgets:
-              - type: server-stats
-                servers:
-                  - type: local
-                    name: fluxlab
-                    hide-swap: true
-                    hide-mountpoints-by-default: true
-                    mountpoints:
-                      "/mnt/ssd":
-                        name: SSD
-                        hide: false
-                      "/mnt/data":
-                        name: HDD
-                        hide: false
-
-              # Tabs: "Uptime Kuma" and "Services" share one slot.
-              - type: group
+              # Left side (one third). This inner split-column keeps the 3 widgets
+              # in one stack, because Glance deals widgets into columns in rotation.
+              - type: split-column
                 widgets:
-                  - type: custom-api
-                    title: Uptime Kuma
-                    title-url: ${UPTIME_KUMA_URL}
-                    url: ${UPTIME_KUMA_URL}/api/status-page/${UPTIME_KUMA_STATUS_SLUG}
-                    subrequests:
-                      heartbeats:
-                        url: ${UPTIME_KUMA_URL}/api/status-page/heartbeat/${UPTIME_KUMA_STATUS_SLUG}
-                    cache: 10m
-                    template: |
-                      {{ $hb := .Subrequest "heartbeats" }}
-
-                      {{ if not (.JSON.Exists "publicGroupList") }}
-                      <p class="color-negative">Error reading response</p>
-                      {{ else if eq (len (.JSON.Array "publicGroupList")) 0 }}
-                      <p>No monitors found</p>
-                      {{ else }}
-
-                      <ul class="dynamic-columns list-gap-8">
-                        {{ range .JSON.Array "publicGroupList" }}
-                        {{ range .Array "monitorList" }}
-                        {{ $id := .String "id" }}
-                        {{ $hbArray := $hb.JSON.Array (print "heartbeatList." $id) }}
-                        <div class="flex items-center gap-12">
-                          <a class="size-title-dynamic color-highlight text-truncate block grow" href="${UPTIME_KUMA_URL}/dashboard/{{ $id }}"
-                            target="_blank" rel="noreferrer">
-                            {{ .String "name" }} </a>
-
-                          {{ if gt (len $hbArray) 0 }}
-                            {{ $latest := index $hbArray (sub (len $hbArray) 1) }}
-                            {{ if eq ($latest.Int "status") 1 }}
-                            <div>{{ $latest.Int "ping" }}ms</div>
-                            <div class="monitor-site-status-icon-compact" title="OK">
-                              <svg fill="var(--color-positive)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                  d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                  clip-rule="evenodd"></path>
-                              </svg>
-                            </div>
-                            {{ else }}
-                            <div><span class="color-negative">DOWN</span></div>
-                            <div class="monitor-site-status-icon-compact" title="{{ if $latest.Exists "msg" }}{{ $latest.String "msg" }}{{ else }}Error{{ end }}">
-                              <svg fill="var(--color-negative)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                  d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
-                                  clip-rule="evenodd"></path>
-                              </svg>
-                            </div>
-                            {{ end }}
-                          {{ else }}
-                            <div><span class="color-negative">No data</span></div>
-                            <div class="monitor-site-status-icon-compact" title="No data available">
-                              <svg fill="var(--color-negative)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                <path d="M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-2a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm-.75-8a.75.75 0 0 1 1.5 0v3a.75.75 0 0 1-1.5 0V8zm.75 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
-                              </svg>
-                            </div>
-                          {{ end }}
-                        </div>
-                        {{ end }}
-                        {{ end }}
-                      </ul>
-                      {{ end }}
+                  - type: server-stats
+                    servers:
+                      - type: local
+                        name: fluxlab
+                        hide-swap: true
+                        hide-mountpoints-by-default: true
+                        mountpoints:
+                          "/mnt/ssd":
+                            name: SSD
+                            hide: false
+                          "/mnt/data":
+                            name: HDD
+                            hide: false
 
                   - type: docker-containers
                     title: Services
                     hide-by-default: false
                     running-only: false
 
-              - type: dns-stats
-                service: adguard
-                url: http://192.168.1.100/
-                username: james
-                password: ${ADGUARD_PASSWORD}
+                  - type: dns-stats
+                    service: adguard
+                    url: http://192.168.1.100/
+                    username: james
+                    password: ${ADGUARD_PASSWORD}
+
+              # Right side (two thirds): Todoist.
+              # Needs TODOIST_API_TOKEN in the .env file on the server.
+              - type: custom-api
+                title: Todoist
+                title-url: https://app.todoist.com/app/today
+                css-class: todoist
+                cache: 5m
+                url: https://api.todoist.com/api/v1/tasks/filter
+                parameters:
+                  # Same filter language as the Todoist app. Change this line to change the list.
+                  query: overdue | today
+                  limit: 100
+                headers:
+                  Authorization: Bearer ${TODOIST_API_TOKEN}
+                subrequests:
+                  projects:
+                    url: https://api.todoist.com/api/v1/projects
+                    parameters:
+                      limit: 200
+                    headers:
+                      Authorization: Bearer ${TODOIST_API_TOKEN}
+                template: |
+                  {{ if ne .Response.StatusCode 200 }}
+                  <p class="color-negative">Todoist returned error {{ .Response.StatusCode }}. Check TODOIST_API_TOKEN.</p>
+                  {{ else if eq (len (.JSON.Array "results")) 0 }}
+                  <p>Nothing overdue or due today.</p>
+                  {{ else }}
+                  {{ $projects := (.Subrequest "projects").JSON.Array "results" }}
+                  {{ $tasks := sortByString "due.date" "asc" (.JSON.Array "results") }}
+                  {{ $today := now.Format "2006-01-02" }}
+
+                  {{/* Sections: 0 = overdue, 1 = today, 2 = later, 3 = no date. Empty sections do not show. */}}
+                  <div class="todoist-sections">
+                  {{ range $section := 4 }}
+                    {{ $count := 0 }}
+                    {{ range $tasks }}
+                      {{ $date := findMatch `^\d{4}-\d{2}-\d{2}` (.String "due.date") }}
+                      {{ $s := 2 }}
+                      {{ if eq $date "" }}{{ $s = 3 }}{{ else if lt $date $today }}{{ $s = 0 }}{{ else if eq $date $today }}{{ $s = 1 }}{{ end }}
+                      {{ if eq $s $section }}
+                        {{ if eq $count 0 }}
+                        <div>
+                        <p class="size-h5 uppercase margin-bottom-10 {{ if eq $section 0 }}color-negative{{ else if eq $section 1 }}color-primary{{ end }}">
+                          {{- if eq $section 0 }}Overdue{{ else if eq $section 1 }}Today{{ else if eq $section 2 }}Later{{ else }}No date{{ end -}}
+                        </p>
+                        <ul class="list list-gap-14 collapsible-container" data-collapse-after="8">
+                        {{ end }}
+                        {{ $count = add $count 1 }}
+                        {{ $project := "" }}
+                        {{ $projectId := .String "project_id" }}
+                        {{ range $projects }}{{ if eq (.String "id") $projectId }}{{ $project = .String "name" }}{{ end }}{{ end }}
+                        <li class="flex items-center gap-10">
+                          <span class="todoist-priority todoist-p{{ .Int "priority" }}"></span>
+                          <div class="grow min-width-0">
+                            <a class="color-highlight block text-truncate" href="https://app.todoist.com/app/task/{{ .String "id" }}" target="_blank" rel="noreferrer">
+                              {{- replaceMatches `\[([^\]]*)\]\([^)]*\)` "$1" (.String "content") -}}
+                            </a>
+                            {{ if $project }}<div class="size-h6 text-truncate">{{ $project }}</div>{{ end }}
+                          </div>
+                          <div class="shrink-0 size-h5 {{ if eq $section 0 }}color-negative{{ end }}">
+                            {{- if $date }}
+                              {{- if ne $section 1 }}{{ (parseTime "DateOnly" $date).Format "Mon 2 Jan" }}{{ end }}
+                              {{- /* Times that end in Z are UTC, so convert them to local time. */ -}}
+                              {{- $due := .String "due.date" }}
+                              {{- if findMatch `T.*Z$` $due }} {{ (parseTime "RFC3339" $due).Local.Format "15:04" }}
+                              {{- else if findMatch `T` $due }} {{ slice $due 11 16 }}{{ end }}
+                            {{- end -}}
+                          </div>
+                        </li>
+                      {{ end }}
+                    {{ end }}
+                    {{ if gt $count 0 }}</ul></div>{{ end }}
+                  {{ end }}
+                  </div>
+                  {{ end }}
 
           - type: rss
             title: Weather Warnings
