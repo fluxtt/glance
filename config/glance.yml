@@ -23,6 +23,14 @@ document:
       .todoist-p4 { border-color: hsl(0, 70%, 60%); }
       .todoist-p3 { border-color: hsl(35, 85%, 55%); }
       .todoist-p2 { border-color: hsl(215, 75%, 62%); }
+      /* Quick links: put the links of each group side by side to save height. */
+      .quick-links .list { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+      .quick-links .list > li { margin: 0; }
+      /* Services: two compact columns. */
+      .services .dynamic-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.4rem; }
+      .services .dynamic-columns > .docker-container { margin: 0; padding: 0; border: none; gap: 0.8rem; }
+      .services .docker-container-icon { width: 2rem; }
+      .services .size-title-dynamic { font-size: var(--font-size-h4); }
     </style>
 
 pages:
@@ -33,12 +41,14 @@ pages:
       - size: full
         widgets:
           - type: search
+            hide-header: true
             search-engine: duckduckgo
             new-tab: true
             autofocus: true
 
           # Quick links near the top. Easy to reach on a touch screen.
           - type: bookmarks
+            css-class: quick-links
             hide-header: true
             groups:
               - title: Development
@@ -86,41 +96,28 @@ pages:
                     url: http://192.168.1.100:5678/
                     icon: si:n8n
 
-          # Status row: left stack + Todoist.
-          # On a narrow screen they go into one column in this order.
+          # Two columns. Glance deals these widgets left, right, left, right...
+          # so keep the order: odd ones go left (1/3), even ones go right (2/3).
+          # On a phone they go into one column in this order.
           - type: split-column
             max-columns: 2
             widgets:
-              # Left side (one third). This inner split-column keeps the 3 widgets
-              # in one stack, because Glance deals widgets into columns in rotation.
-              - type: split-column
-                widgets:
-                  - type: server-stats
-                    servers:
-                      - type: local
-                        name: fluxlab
-                        hide-swap: true
-                        hide-mountpoints-by-default: true
-                        mountpoints:
-                          "/mnt/ssd":
-                            name: SSD
-                            hide: false
-                          "/mnt/data":
-                            name: HDD
-                            hide: false
+              # Left
+              - type: server-stats
+                servers:
+                  - type: local
+                    name: fluxlab
+                    hide-swap: true
+                    hide-mountpoints-by-default: true
+                    mountpoints:
+                      "/mnt/ssd":
+                        name: SSD
+                        hide: false
+                      "/mnt/data":
+                        name: HDD
+                        hide: false
 
-                  - type: docker-containers
-                    title: Services
-                    hide-by-default: false
-                    running-only: false
-
-                  - type: dns-stats
-                    service: adguard
-                    url: http://192.168.1.100/
-                    username: james
-                    password: ${ADGUARD_PASSWORD}
-
-              # Right side (two thirds): Todoist.
+              # Right: Todoist.
               # Needs TODOIST_API_TOKEN in the .env file on the server.
               - type: custom-api
                 title: Todoist
@@ -165,7 +162,7 @@ pages:
                         <p class="size-h5 uppercase margin-bottom-10 {{ if eq $section 0 }}color-negative{{ else if eq $section 1 }}color-primary{{ end }}">
                           {{- if eq $section 0 }}Overdue{{ else if eq $section 1 }}Today{{ else if eq $section 2 }}Later{{ else }}No date{{ end -}}
                         </p>
-                        <ul class="list list-gap-14 collapsible-container" data-collapse-after="8">
+                        <ul class="list list-gap-14 collapsible-container" data-collapse-after="5">
                         {{ end }}
                         {{ $count = add $count 1 }}
                         {{ $project := "" }}
@@ -196,40 +193,67 @@ pages:
                   </div>
                   {{ end }}
 
-          - type: rss
-            title: Weather Warnings
-            style: detailed-list
-            limit: 5
-            collapse-after: 2 # show 2, hide the rest behind "SHOW MORE"
-            cache: 30m
-            feeds:
-              - url: https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/sw
-                title: Met Office SW England
+              # Left
+              - type: docker-containers
+                css-class: services
+                title: Services
+                hide-by-default: false
+                running-only: false
+                containers:
+                  # Show the 3 Homelable containers as one entry. If one of them stops,
+                  # the entry shows the warning icon. Hover over the icon for details.
+                  homelable-frontend-1:
+                    name: homelable
+                    id: homelable
+                  homelable-backend-1:
+                    name: backend
+                    parent: homelable
+                  homelable-mcp-1:
+                    name: mcp
+                    parent: homelable
 
-          # Tabs: Devon News and Tech News share one slot.
-          - type: group
-            widgets:
+              # Right
               - type: rss
-                title: Devon News
-                style: horizontal-cards
-                limit: 10
-                collapse-after: 6
+                title: Weather Warnings
+                style: detailed-list
+                limit: 5
+                collapse-after: 2 # show 2, hide the rest behind "SHOW MORE"
+                cache: 30m
                 feeds:
-                  - url: https://feeds.bbci.co.uk/news/england/devon/rss.xml
-                    title: BBC Devon
+                  - url: https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/sw
+                    title: Met Office SW England
 
-                  - url: https://www.devonlive.com/news/?service=rss
-                    title: Devon Live
+              # Left
+              - type: dns-stats
+                service: adguard
+                url: http://192.168.1.100/
+                username: james
+                password: ${ADGUARD_PASSWORD}
 
-              - type: rss
-                title: Tech News
-                style: horizontal-cards
-                limit: 10
-                collapse-after: 6
-                feeds:
-                  - url: https://techradar.com/rss
-                    title: TechRadar
-                  - url: https://feeds.bbci.co.uk/news/technology/rss.xml
-                    title: BBC Technology
-                  - url: https://www.theregister.com/headlines.atom
-                    title: The Register
+              # Right: Devon News and Tech News share one slot.
+              - type: group
+                widgets:
+                  - type: rss
+                    title: Devon News
+                    style: horizontal-cards
+                    limit: 10
+                    collapse-after: 6
+                    feeds:
+                      - url: https://feeds.bbci.co.uk/news/england/devon/rss.xml
+                        title: BBC Devon
+
+                      - url: https://www.devonlive.com/news/?service=rss
+                        title: Devon Live
+
+                  - type: rss
+                    title: Tech News
+                    style: horizontal-cards
+                    limit: 10
+                    collapse-after: 6
+                    feeds:
+                      - url: https://techradar.com/rss
+                        title: TechRadar
+                      - url: https://feeds.bbci.co.uk/news/technology/rss.xml
+                        title: BBC Technology
+                      - url: https://www.theregister.com/headlines.atom
+                        title: The Register
