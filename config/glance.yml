@@ -71,7 +71,7 @@ pages:
                 links:
                   - title: Navidrome
                     url: http://192.168.1.100:4533
-                    icon: si:music-box
+                    icon: mdi:music-box
 
                   - title: Todoist
                     url: https://todoist.com
