@@ -6,6 +6,8 @@ services:
     env_file: .env
     volumes:
       - ./config:/app/config
+      - ./assets:/app/assets
+      - /mnt/data/Documentation:/app/assets/documentation:ro
       - /etc/localtime:/etc/localtime:ro
       - /srv/ssd-probe:/mnt/ssd:ro
       - /mnt/data:/mnt/data:ro

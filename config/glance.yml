@@ -8,6 +8,9 @@ theme:
 branding:
   app-name: fluxt // control
 
+server:
+  assets-path: /app/assets
+
 # Small style rules for the status row and the Todoist list.
 document:
   head: |
@@ -67,7 +70,7 @@ pages:
                 links:
                   - title: Navidrome
                     url: http://192.168.1.100:4533
-                    icon: si:navidrome
+                    icon: si:music-box
 
                   - title: Todoist
                     url: https://todoist.com
@@ -80,6 +83,10 @@ pages:
               - title: Homelab
                 color: 150 40 55
                 links:
+                  - title: Documentation
+                    url: /assets/documentation/
+                    icon: mdi:file-document-multiple
+
                   - title: Router Admin
                     url: http://192.168.1.1/login
                     icon: di:zyxel-networks
