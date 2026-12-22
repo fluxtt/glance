@@ -37,7 +37,8 @@ document:
     </style>
 
 pages:
-  - name: Home
+  - name: fluxt // control
+    slug: home
     hide-desktop-navigation: true # one page only, so the top nav is not needed
     columns:
       # ONE full column = no column "pages" on iPad. Everything scrolls in one view.
