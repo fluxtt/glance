@@ -70,7 +70,7 @@ pages:
                 color: 40 70 55
                 links:
                   - title: Navidrome
-                    url: http://192.168.1.100:4533
+                    url: http://music.fluxlab
                     icon: mdi:music-box
 
                   - title: Todoist
@@ -85,7 +85,7 @@ pages:
                 color: 150 40 55
                 links:
                   - title: Documentation
-                    url: /assets/documentation/
+                    url: http://docs.fluxlab
                     icon: mdi:file-document-multiple
 
                   - title: Router Admin
@@ -97,11 +97,11 @@ pages:
                     icon: si:ubiquiti
 
                   - title: Homelable
-                    url: http://192.168.1.100:3010/
+                    url: http://homelable.fluxlab
                     icon: si:googlehome
 
                   - title: n8n
-                    url: http://192.168.1.100:5678/
+                    url: http://n8n.fluxlab
                     icon: si:n8n
 
           # Two columns. Glance deals these widgets left, right, left, right...
@@ -213,12 +213,24 @@ pages:
                   homelable-frontend-1:
                     name: homelable
                     id: homelable
+                    url: http://homelable.fluxlab
                   homelable-backend-1:
                     name: backend
                     parent: homelable
                   homelable-mcp-1:
                     name: mcp
                     parent: homelable
+                  # Links to the nginx names. Click a service to open it.
+                  adguardhome:
+                    url: http://adguard.fluxlab
+                  glance:
+                    url: http://glance.fluxlab
+                  n8n:
+                    url: http://n8n.fluxlab
+                  navidrome:
+                    url: http://music.fluxlab
+                  uptime-kuma:
+                    url: http://status.fluxlab
 
               # Right
               - type: rss
@@ -234,7 +246,7 @@ pages:
               # Left
               - type: dns-stats
                 service: adguard
-                url: http://192.168.1.100:8083/
+                url: http://adguard.fluxlab
                 username: james
                 password: ${ADGUARD_PASSWORD}
 
