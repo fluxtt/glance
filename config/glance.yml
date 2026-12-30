@@ -234,7 +234,7 @@ pages:
               # Left
               - type: dns-stats
                 service: adguard
-                url: http://192.168.1.100/
+                url: http://192.168.1.100:8083/
                 username: james
                 password: ${ADGUARD_PASSWORD}
 
