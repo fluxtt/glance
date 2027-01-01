@@ -88,17 +88,21 @@ pages:
                     url: https://docs.fluxt.uk
                     icon: mdi:file-document-multiple
 
-                  - title: Router Admin
-                    url: http://192.168.1.1/login
-                    icon: di:zyxel-networks
-
                   - title: UniFi Network
                     url: https://unifi.ui.com/consoles/2526a384-d949-4952-94c6-8d14c4fc41fd/network/default/dashboard
                     icon: si:ubiquiti
 
-                  - title: n8n
-                    url: https://n8n.fluxt.uk
-                    icon: si:n8n
+                  - title: Cloudflare
+                    url: https://dash.cloudflare.com
+                    icon: si:cloudflare
+
+                  - title: Tailscale
+                    url: https://login.tailscale.com/admin/machines
+                    icon: si:tailscale
+
+                  - title: Healthchecks
+                    url: https://healthchecks.io
+                    icon: di:healthchecks
 
           # Two columns. Glance deals these widgets left, right, left, right...
           # so keep the order: odd ones go left (1/3), even ones go right (2/3).
