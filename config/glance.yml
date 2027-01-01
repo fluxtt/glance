@@ -96,10 +96,6 @@ pages:
                     url: https://unifi.ui.com/consoles/2526a384-d949-4952-94c6-8d14c4fc41fd/network/default/dashboard
                     icon: si:ubiquiti
 
-                  - title: Homelable
-                    url: https://homelable.fluxt.uk
-                    icon: si:googlehome
-
                   - title: n8n
                     url: https://n8n.fluxt.uk
                     icon: si:n8n
