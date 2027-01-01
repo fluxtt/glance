@@ -208,19 +208,6 @@ pages:
                 hide-by-default: false
                 running-only: false
                 containers:
-                  # Show the 3 Homelable containers as one entry. If one of them stops,
-                  # the entry shows the warning icon. Hover over the icon for details.
-                  homelable-frontend-1:
-                    name: homelable
-                    id: homelable
-                    url: https://homelable.fluxt.uk
-                  homelable-backend-1:
-                    name: backend
-                    parent: homelable
-                  homelable-mcp-1:
-                    name: mcp
-                    parent: homelable
-                  # Links to the nginx names. Click a service to open it.
                   adguardhome:
                     url: https://adguard.fluxt.uk
                   glance:
