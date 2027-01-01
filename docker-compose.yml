@@ -15,7 +15,5 @@ services:
     ports:
       - 8082:8080
     environment:
-      UPTIME_KUMA_URL: http://192.168.1.100:3001
-      UPTIME_KUMA_STATUS_SLUG: fluxlab
     extra_hosts:
-      - "adguard.fluxlab:host-gateway"
+      - "adguard.fluxt.uk:host-gateway"

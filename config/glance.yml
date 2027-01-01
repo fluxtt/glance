@@ -248,7 +248,7 @@ pages:
               # Left
               - type: dns-stats
                 service: adguard
-                url: http://192.168.1.100:8083
+                url: https://adguard.fluxt.uk
                 username: james
                 password: ${ADGUARD_PASSWORD}
 
