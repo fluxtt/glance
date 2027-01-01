@@ -70,7 +70,7 @@ pages:
                 color: 40 70 55
                 links:
                   - title: Navidrome
-                    url: http://music.fluxlab
+                    url: https://music.fluxt.uk
                     icon: mdi:music-box
 
                   - title: Todoist
@@ -85,7 +85,7 @@ pages:
                 color: 150 40 55
                 links:
                   - title: Documentation
-                    url: http://docs.fluxlab
+                    url: https://docs.fluxt.uk
                     icon: mdi:file-document-multiple
 
                   - title: Router Admin
@@ -97,11 +97,11 @@ pages:
                     icon: si:ubiquiti
 
                   - title: Homelable
-                    url: http://homelable.fluxlab
+                    url: https://homelable.fluxt.uk
                     icon: si:googlehome
 
                   - title: n8n
-                    url: http://n8n.fluxlab
+                    url: https://n8n.fluxt.uk
                     icon: si:n8n
 
           # Two columns. Glance deals these widgets left, right, left, right...
@@ -213,7 +213,7 @@ pages:
                   homelable-frontend-1:
                     name: homelable
                     id: homelable
-                    url: http://homelable.fluxlab
+                    url: https://homelable.fluxt.uk
                   homelable-backend-1:
                     name: backend
                     parent: homelable
@@ -222,17 +222,17 @@ pages:
                     parent: homelable
                   # Links to the nginx names. Click a service to open it.
                   adguardhome:
-                    url: http://adguard.fluxlab
+                    url: https://adguard.fluxt.uk
                   glance:
-                    url: http://glance.fluxlab
+                    url: https://glance.fluxt.uk
                   n8n:
-                    url: http://n8n.fluxlab
+                    url: https://n8n.fluxt.uk
                   navidrome:
-                    url: http://music.fluxlab
+                    url: https://music.fluxt.uk
                   uptime-kuma:
-                    url: http://status.fluxlab
+                    url: https://status.fluxt.uk
                   qbittorrent:
-                    url: http://qbit.fluxlab
+                    url: https://qbit.fluxt.uk
 
               # Right
               - type: rss
@@ -248,7 +248,7 @@ pages:
               # Left
               - type: dns-stats
                 service: adguard
-                url: http://adguard.fluxlab
+                url: https://adguard.fluxt.uk
                 username: james
                 password: ${ADGUARD_PASSWORD}
 
